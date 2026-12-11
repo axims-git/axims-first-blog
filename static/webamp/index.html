@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Webamp | axims.id.au</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #16181d; /* matches the site's dark-mode background */
+        overflow: hidden;
+      }
+      #app {
+        height: 100vh;
+      }
+      .back-link {
+        position: fixed;
+        left: 14px;
+        bottom: 12px;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 13px;
+        color: #9a9a9a;
+        text-decoration: none;
+      }
+      .back-link:hover {
+        color: #8be9fd;
+      }
+      .unsupported {
+        padding: 2rem;
+        color: #e8e8e8;
+        font-family: sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Webamp centers itself within this div -->
+    <div id="app"></div>
+    <a class="back-link" href="/">&larr; axims.id.au</a>
+    <noscript><p class="unsupported">Webamp needs JavaScript to run.</p></noscript>
+
+    <!--
+      Self-hosted Webamp (MIT licensed, see LICENSE.txt), the build that includes
+      the Milkdrop visualiser (Butterchurn) and its default presets.
+      NOTE: this file is an ES module, so it must be imported rather than loaded
+      with a plain <script src>, and it must be served over http(s), not file://.
+    -->
+    <script type="module">
+      import Webamp from "/webamp/webamp.butterchurn-bundle.min.js";
+
+      if (!Webamp.browserIsSupported()) {
+        document.getElementById("app").innerHTML =
+          '<p class="unsupported">Sorry, this browser doesn\'t support Webamp.</p>';
+      } else {
+        // An options object is required here, even an empty one.
+        const webamp = new Webamp({
+          // To start with a playlist, put audio files in static/webamp/tracks/
+          // and list them here. Audio must be served from this same domain
+          // (or with permissive CORS headers), per the Webamp docs.
+          //
+          // initialTracks: [
+          //   {
+          //     metaData: { artist: "Artist Name", title: "Track Title" },
+          //     url: "/webamp/tracks/track01.mp3",
+          //   },
+          // ],
+        });
+
+        webamp.renderWhenReady(document.getElementById("app"));
+      }
+    </script>
+  </body>
+</html>
